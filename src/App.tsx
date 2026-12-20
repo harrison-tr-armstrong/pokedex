@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react"
 import type { PokemonDetails } from "./types/pokemon"
-import { getPokemonList, getPokemonDetails } from "./services/pokeapi"
+import { getPokemonList, getPokemonDetails, searchPokemon } from "./services/pokeapi"
 import PokemonCard from "./components/PokemonCard"
 import "./App.css"
 
@@ -12,6 +12,8 @@ function App() {
    const [currentPage, setCurrentPage] = useState(1)
    const [totalPokemon, setTotalPokemon] = useState(0)
    const totalPages = Math.ceil(totalPokemon / 20)
+   const [searchTerm, setSearchTerm] = useState("")
+   const [searchQuery, setSearchQuery] = useState("")
 
    useEffect(() => {
    async function fetchPokemon() {
@@ -19,19 +21,25 @@ function App() {
       setError(null)
 
       try {
-         const offset = (currentPage - 1) * 20
+         if (searchQuery.trim()) {
+            const result = await searchPokemon(searchQuery.trim())
+            setPokemonDetails([result])
+         } else {
+            const offset = (currentPage - 1) * 20
 
-         const data = await getPokemonList(20, offset)
-         const pokemonResults = data.results
+            const data = await getPokemonList(20, offset)
+            const pokemonResults = data.results
 
-         setTotalPokemon(data.count)
+            setTotalPokemon(data.count)
 
-         const details = await Promise.all(
-            pokemonResults.map((pokemon) => getPokemonDetails(pokemon.url))
-         )
+            const details = await Promise.all(
+               pokemonResults.map((pokemon) => getPokemonDetails(pokemon.url))
+            )
 
-         setPokemonDetails(details)
+            setPokemonDetails(details)
+         }
       } catch (err) {
+         console.error("Error fetching Pokémon:", err)
          setError("Failed to load Pokémon. Please try again.")
       } finally {
          setLoading(false)
@@ -39,17 +47,44 @@ function App() {
    }
 
    fetchPokemon()
-}, [currentPage])
+}, [currentPage, searchQuery])
 
-  return (
+return (
    <>
       <h1 className="page-title">Pokédex</h1>
+
       <p className="page-description">
          Explore and discover Pokémon from the Kanto region
       </p>
 
+      <form onSubmit={(event) => {
+         event.preventDefault()
+         setCurrentPage(1)
+         setSearchQuery(searchTerm)
+      }}>
+         <input
+            type="text"
+            placeholder="Search Pokémon..."
+            value={searchTerm}
+            onChange={(event) => setSearchTerm(event.target.value)}
+         />
+
+         <button type="submit">Search</button>
+
+         <button
+            type="button"
+            onClick={() => {
+               setSearchTerm("")
+               setSearchQuery("")
+               setCurrentPage(1)
+            }}
+         >
+            Clear
+         </button>
+      </form>
+
       {loading ? (
-         <p>Loading Pokemon...</p>
+         <p>Loading Pokémon...</p>
       ) : error ? (
          <p className="error-message">{error}</p>
       ) : (
@@ -65,25 +100,27 @@ function App() {
                ))}
             </div>
 
-            <div className="pagination">
-               <button
-                  onClick={() => setCurrentPage(currentPage - 1)}
-                  disabled={currentPage === 1}
-               >
-                  Previous
-               </button>
+            {!searchQuery && (
+               <div className="pagination">
+                  <button
+                     onClick={() => setCurrentPage(currentPage - 1)}
+                     disabled={currentPage === 1}
+                  >
+                     Previous
+                  </button>
 
-               <span>
-                  Page {currentPage} of {totalPages}
-               </span>
+                  <span>
+                     Page {currentPage} of {totalPages}
+                  </span>
 
-               <button
-                  onClick={() => setCurrentPage(currentPage + 1)}
-                  disabled={currentPage === totalPages}
-               >
-                  Next
-               </button>
-            </div>
+                  <button
+                     onClick={() => setCurrentPage(currentPage + 1)}
+                     disabled={currentPage === totalPages}
+                  >
+                     Next
+                  </button>
+               </div>
+            )}
          </>
       )}
    </>

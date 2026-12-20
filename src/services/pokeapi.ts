@@ -28,3 +28,17 @@ export async function getPokemonDetails(url: string): Promise<PokemonDetails> {
 
    return data
 }
+
+export async function searchPokemon(name: string): Promise<PokemonDetails> {
+   const response = await fetch(
+      `https://pokeapi.co/api/v2/pokemon/${name.toLowerCase()}`
+   )
+
+   if (!response.ok) {
+      throw new Error("Pokémon not found")
+   }
+
+   const data = await response.json() as PokemonDetails
+
+   return data
+}
