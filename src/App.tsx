@@ -1,6 +1,7 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect } from "react"
 import type { PokemonListItem, PokemonDetails } from "./types/pokemon"
 import { getPokemonList, getPokemonDetails } from "./services/pokeapi"
+import PokemonCard from "./components/PokemonCard"
 
 function App() {
 
@@ -29,10 +30,12 @@ function App() {
 
          <div>
             {pokemonDetails.map((pokemon) => (
-               <div key={pokemon.id}>
-                  <h2>{pokemon.name}</h2>
-                  <img src={pokemon.sprites.front_default ?? ""} alt={pokemon.name} />
-               </div>
+               <PokemonCard
+                  key={pokemon.id}
+                  name={pokemon.name}
+                  id={pokemon.id}
+                  image={pokemon.sprites.front_default}
+               />
             ))}
          </div>
       </>
