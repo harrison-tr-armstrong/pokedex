@@ -1,10 +1,17 @@
 import type { PokemonListResponse, PokemonDetails } from "../types/pokemon"
 
-export async function getPokemonList(): Promise<PokemonListResponse> {
-   const response = await fetch("https://pokeapi.co/api/v2/pokemon?limit=20&offset=0")
+export async function getPokemonList(
+   limit: number = 20,
+   offset: number = 0
+): Promise<PokemonListResponse> {
+   const response = await fetch(
+      `https://pokeapi.co/api/v2/pokemon?limit=${limit}&offset=${offset}`
+   )
+
    if (!response.ok) {
       throw new Error("Failed to fetch Pokémon")
    }
+
    const data = await response.json() as PokemonListResponse
 
    return data
