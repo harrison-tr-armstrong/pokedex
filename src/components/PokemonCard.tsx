@@ -1,13 +1,21 @@
 import "./PokemonCard.css"
+
 interface PokemonCardProps {
    name: string
    id: number
    image: string | null
 }
 
-function PokemonCard({ name, id, image }: PokemonCardProps) {
+interface PokemonCardProps {
+    name: string
+    id: number
+    image: string | null
+    onClick: () => void
+}
+
+function PokemonCard({ name, id, image, onClick }: PokemonCardProps) {
    return (
-      <div className="pokemon-card">
+      <button className="pokemon-card" onClick={onClick} type="button">
          <p className="pokemon-id">#{String(id).padStart(3, "0")}</p>
          <h2 className="pokemon-name">
             {name.charAt(0).toUpperCase() + name.slice(1)}
@@ -16,7 +24,7 @@ function PokemonCard({ name, id, image }: PokemonCardProps) {
             src={image ?? "/placeholder.svg"}
             alt={name}
          />
-      </div>
+      </button>
    )
 }
 

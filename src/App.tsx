@@ -3,6 +3,7 @@ import type { PokemonDetails } from "./types/pokemon"
 import { getPokemonList, getPokemonDetails, searchPokemon } from "./services/pokeapi"
 import PokemonCard from "./components/PokemonCard"
 import "./App.css"
+import PokemonDetail from "./components/PokemonDetail"
 
 function App() {
 
@@ -14,6 +15,7 @@ function App() {
    const totalPages = Math.ceil(totalPokemon / 20)
    const [searchTerm, setSearchTerm] = useState("")
    const [searchQuery, setSearchQuery] = useState("")
+   const [selectedPokemon, setSelectedPokemon] = useState<PokemonDetails | null>(null)
 
    useEffect(() => {
    async function fetchPokemon() {
@@ -48,6 +50,15 @@ function App() {
 
    fetchPokemon()
 }, [currentPage, searchQuery])
+
+if (selectedPokemon) {
+    return (
+        <PokemonDetail
+            pokemon={selectedPokemon}
+            onBack={() => setSelectedPokemon(null)}
+        />
+    )
+}
 
 return (
    <>
@@ -96,6 +107,7 @@ return (
                      name={pokemon.name}
                      id={pokemon.id}
                      image={pokemon.sprites.front_default}
+                     onClick={() => setSelectedPokemon(pokemon)}
                   />
                ))}
             </div>

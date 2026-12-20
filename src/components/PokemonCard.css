@@ -5,6 +5,11 @@
    text-align: center;
    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.7);
    border: 1px solid #262E5C;
+   cursor: pointer;
+   font-family: inherit;
+   width: 100%;
+   appearance: none;
+   color: inherit;
 }
 
 .pokemon-card {
