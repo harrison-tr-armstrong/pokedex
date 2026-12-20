@@ -9,3 +9,11 @@ export interface PokemonListResponse {
    previous: string | null
    results: PokemonListItem[]
 }
+
+export interface PokemonDetails {
+   id: number
+   name: string
+   sprites: {
+      front_default: string | null
+   }
+}
