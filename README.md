@@ -1,75 +1,83 @@
-# React + TypeScript + Vite
+# Pokédex
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A responsive Pokédex web application built with React, TypeScript and the PokéAPI. Browse Pokémon, search for individual Pokémon, and explore their characteristics and base stats.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Pokémon catalogue:** Browse Pokémon with their images and Pokédex numbers.
+- **Pagination:** Navigate through the Pokémon catalogue, displaying 20 Pokémon per page.
+- **Search:** Find individual Pokémon by name.
+- **Detailed Pokémon profiles:** View official artwork, Pokédex number, types, height, weight, abilities and base stats.
+- **Visual stat bars:** Compare Pokémon base stats using progress bars.
+- **Loading and error states:** Feedback when data is loading or a request fails.
+- **Responsive layout:** Designed to work across desktop and smaller screens.
+- **Type-specific styling:** Pokémon types are displayed using individual colours.
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **React** – Component-based user interface.
+- **TypeScript** – Static typing and improved code maintainability.
+- **Vite** – Development server and build tooling.
+- **CSS** – Styling and responsive layouts.
+- **PokéAPI** – Pokémon data and artwork.
 
-## Expanding the ESLint configuration
+## Getting Started
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### Prerequisites
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- Node.js
+- npm
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### Installation
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+1. Clone the repository:
 
-```
+   ```bash
+   git clone https://github.com/harrison-tr-armstrong/pokedex.git
+   ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+2. Navigate into the project directory:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+   ```bash
+   cd pokedex
+   ```
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+3. Install dependencies:
 
+   ```bash
+   npm install
+   ```
+
+4. Start the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+5. Open the local URL provided by Vite in your browser.
+
+## API
+
+This project uses the free [PokéAPI](https://pokeapi.co/).
+
+No API key or authentication is required.
+
+The application retrieves paginated Pokémon listings and fetches individual Pokémon details using the URLs provided by the API.
+
+## Project Structure
+
+```text
+src/
+├── components/
+│   ├── PokemonCard.tsx
+│   ├── PokemonCard.css
+│   ├── PokemonDetail.tsx
+│   └── PokemonDetail.css
+├── services/
+│   └── pokeapi.ts
+├── types/
+│   └── pokemon.ts
+├── App.tsx
+├── App.css
+└── main.tsx
 ```
