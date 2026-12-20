@@ -4,6 +4,7 @@
    border-radius: 12px;
    text-align: center;
    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.7);
+   border: 1px solid #262E5C;
 }
 
 .pokemon-card {
@@ -18,4 +19,17 @@
    width: 120px;
    height: 120px;
    object-fit: contain;
+}
+
+.pokemon-id {
+    color: #777;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.pokemon-name {
+    font-size: 20px;
+    color: #EEF1FF;
+    margin-top: 10px;
+    margin-bottom: 15px;
 }

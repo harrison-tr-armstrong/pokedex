@@ -8,9 +8,14 @@ interface PokemonCardProps {
 function PokemonCard({ name, id, image }: PokemonCardProps) {
    return (
       <div className="pokemon-card">
-         <p>#{id}</p>
-         <h2>{name}</h2>
-         <img src={image ?? ""} alt={name} />
+         <p className="pokemon-id">#{String(id).padStart(3, "0")}</p>
+         <h2 className="pokemon-name">
+            {name.charAt(0).toUpperCase() + name.slice(1)}
+         </h2>
+         <img
+            src={image ?? "/placeholder.svg"}
+            alt={name}
+         />
       </div>
    )
 }
