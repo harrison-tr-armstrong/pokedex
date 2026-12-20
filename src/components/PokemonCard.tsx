@@ -1,3 +1,4 @@
+import "./PokemonCard.css"
 interface PokemonCardProps {
    name: string
    id: number
@@ -6,7 +7,7 @@ interface PokemonCardProps {
 
 function PokemonCard({ name, id, image }: PokemonCardProps) {
    return (
-      <div>
+      <div className="pokemon-card">
          <p>#{id}</p>
          <h2>{name}</h2>
          <img src={image ?? ""} alt={name} />

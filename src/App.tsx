@@ -1,18 +1,17 @@
 import { useState, useEffect } from "react"
-import type { PokemonListItem, PokemonDetails } from "./types/pokemon"
+import type { PokemonDetails } from "./types/pokemon"
 import { getPokemonList, getPokemonDetails } from "./services/pokeapi"
 import PokemonCard from "./components/PokemonCard"
+import "./App.css"
 
 function App() {
 
-   const [pokemon, setPokemon] = useState<PokemonListItem[]>([])
    const [pokemonDetails, setPokemonDetails] = useState<PokemonDetails[]>([])
 
    useEffect(() => {
       async function fetchPokemon() {
          const data = await getPokemonList()
          const pokemonResults = data.results
-         setPokemon(pokemonResults)
 
          const details = await Promise.all(
             pokemonResults.map((pokemon) => getPokemonDetails(pokemon.url))
@@ -25,10 +24,10 @@ function App() {
   return (
       //JSX goes here
       <>
-         <h1>Pokédex</h1>
-         <p>Explore and discover Pokémon from across the Pokémon world</p>
+         <h1 className="page-title">Pokédex</h1>
+         <p className="page-description">Explore and discover Pokémon from the Kanto region</p>
 
-         <div>
+         <div className="pokemon-grid">
             {pokemonDetails.map((pokemon) => (
                <PokemonCard
                   key={pokemon.id}
